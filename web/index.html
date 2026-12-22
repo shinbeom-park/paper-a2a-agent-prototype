@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>논문 근거 에이전트 · 시연</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --blue: #2457C5; --blue-soft: #EAF0FC; --blue-line: #C9D7F3;
+    --ink: #1B1F27; --ink-2: #4A5261; --ink-3: #8A92A1;
+    --line: #E4E7EC; --bg: #F6F7F9; --card: #FFFFFF;
+    --ok: #1E7A4C; --warn: #A35B00; --warn-soft: #FFF4E3; --err: #B42318; --err-soft: #FEF0EF;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: var(--ink); background: var(--bg); font-size: 15px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app { display: grid; grid-template-columns: 1fr 340px; height: 100vh; }
+  .app.side-closed { grid-template-columns: 1fr 0px; }
+  .app.side-closed .side { display: none; }
+
+  /* 대화 영역 */
+  .main { display: flex; flex-direction: column; min-width: 0; height: 100vh; }
+  header {
+    display: flex; align-items: center; gap: 12px; padding: 14px 28px;
+    border-bottom: 1px solid var(--line); background: var(--card);
+  }
+  header h1 { font-size: 17px; font-weight: 700; margin: 0; letter-spacing: -0.2px; }
+  .pill {
+    font-size: 12px; color: var(--ink-2); background: var(--bg); border: 1px solid var(--line);
+    padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  header .spacer { flex: 1; }
+  .icon-btn {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink-2); border-radius: 8px;
+    padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .icon-btn:hover { border-color: var(--blue-line); color: var(--blue); }
+
+  .chat { flex: 1; overflow-y: auto; padding: 28px 28px 12px; }
+  .chat-inner { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+
+  .row { display: flex; gap: 10px; align-items: flex-start; }
+  .row.user { justify-content: flex-end; }
+  .avatar {
+    flex: 0 0 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff;
+    display: grid; place-items: center; font-size: 13px; font-weight: 700;
+  }
+  .bubble { max-width: 100%; }
+  .row.user .bubble {
+    background: var(--blue); color: #fff; padding: 10px 16px; border-radius: 16px 16px 4px 16px;
+    max-width: 70%; white-space: pre-wrap; word-break: keep-all;
+  }
+  .row.agent .bubble {
+    background: var(--card); border: 1px solid var(--line); border-radius: 4px 16px 16px 16px;
+    padding: 16px 18px; flex: 1; min-width: 0;
+  }
+  .agent-name { font-size: 12px; color: var(--ink-3); margin-bottom: 6px; }
+  .answer { white-space: pre-wrap; word-break: keep-all; }
+  .answer strong { font-weight: 700; }
+  .cite {
+    display: inline-block; min-width: 20px; padding: 0 5px; margin: 0 1px; border-radius: 5px;
+    background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 700; line-height: 18px;
+    text-align: center; cursor: pointer; vertical-align: 1px; border: 0; font-family: inherit;
+  }
+  .cite:hover { background: var(--blue); color: #fff; }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--bg); color: var(--ink-2); border: 1px solid var(--line); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: #F3D9B1; }
+
+  .sources-title { font-size: 13px; font-weight: 700; color: var(--ink-2); margin: 16px 0 8px; }
+  .sources { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .src {
+    display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 12px 14px;
+    border: 1px solid var(--line); border-radius: 10px; background: #FCFCFD; transition: border-color .2s, box-shadow .2s;
+  }
+  .src.flash { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+  .src .n {
+    width: 24px; height: 24px; border-radius: 6px; background: var(--blue); color: #fff;
+    display: grid; place-items: center; font-size: 12px; font-weight: 700;
+  }
+  .src .t { font-weight: 600; line-height: 1.45; }
+  .src .t a { color: var(--ink); text-decoration: none; }
+  .src .t a:hover { color: var(--blue); text-decoration: underline; }
+  .src .m { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .src .why { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+  .src .link { font-size: 12px; margin-top: 6px; }
+  .src .link a { color: var(--blue); text-decoration: none; word-break: break-all; }
+  .src .tag { font-size: 11px; color: var(--warn); margin-left: 6px; }
+
+  details.trace { margin-top: 14px; font-size: 13px; color: var(--ink-2); }
+  details.trace summary { cursor: pointer; color: var(--ink-3); }
+  details.trace ol { margin: 8px 0 0; padding-left: 20px; }
+  details.trace li { margin: 2px 0; }
+  .scope { font-size: 12px; color: var(--ink-3); margin-top: 10px; }
+
+  .loading { display: flex; align-items: center; gap: 10px; color: var(--ink-2); }
+  .dots span { display: inline-block; width: 6px; height: 6px; margin-right: 3px; border-radius: 50%; background: var(--blue); animation: b 1.2s infinite ease-in-out; }
+  .dots span:nth-child(2) { animation-delay: .15s; } .dots span:nth-child(3) { animation-delay: .3s; }
+  @keyframes b { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+  .elapsed { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  .error { background: var(--err-soft); border: 1px solid #F7C9C4; color: var(--err); border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; }
+
+  .welcome p { margin: 0 0 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { border: 1px solid var(--blue-line); background: var(--blue-soft); color: var(--blue); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  .chip:hover { background: var(--blue); color: #fff; }
+
+  /* 입력창 */
+  .composer { padding: 12px 28px 22px; background: linear-gradient(to top, var(--bg) 70%, rgba(246,247,249,0)); }
+  .composer form {
+    max-width: 820px; margin: 0 auto; display: flex; gap: 8px; align-items: flex-end;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 8px 8px 16px;
+    box-shadow: 0 2px 10px rgba(20, 30, 60, .05);
+  }
+  .composer form:focus-within { border-color: var(--blue-line); box-shadow: 0 0 0 3px var(--blue-soft); }
+  textarea {
+    flex: 1; border: 0; outline: 0; resize: none; font: inherit; color: var(--ink); background: transparent;
+    padding: 8px 0; max-height: 140px; line-height: 1.5;
+  }
+  .send {
+    border: 0; background: var(--blue); color: #fff; border-radius: 10px; padding: 9px 16px; font: inherit;
+    font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .send:disabled { background: #A9B9DD; cursor: default; }
+  .hint { max-width: 820px; margin: 6px auto 0; font-size: 12px; color: var(--ink-3); text-align: center; }
+
+  /* 옆 패널: 구조 그림 */
+  .side { border-left: 1px solid var(--line); background: var(--card); padding: 20px 22px; overflow-y: auto; }
+  .side h2 { font-size: 14px; margin: 0 0 4px; }
+  .side .sub { font-size: 12px; color: var(--ink-3); margin: 0 0 16px; }
+  .flow { position: relative; display: flex; flex-direction: column; align-items: stretch; }
+  .box {
+    border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff;
+    transition: border-color .3s, background .3s, box-shadow .3s;
+  }
+  .box .k { font-size: 11px; color: var(--ink-3); letter-spacing: .3px; }
+  .box .v { font-weight: 700; font-size: 14px; margin-top: 1px; }
+  .box .d { font-size: 12px; color: var(--ink-2); margin-top: 3px; line-height: 1.45; }
+  .box.active { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 3px rgba(36, 87, 197, .12); }
+  .link-v { display: grid; grid-template-columns: 1fr 1fr; align-items: center; height: 54px; }
+  .link-v .down, .link-v .up { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-3); }
+  .link-v .down { justify-content: flex-start; padding-left: 22px; }
+  .link-v .up { justify-content: flex-end; padding-right: 10px; }
+  .arrow { width: 2px; height: 38px; background: var(--line); position: relative; transition: background .3s; }
+  .arrow::after { content: ""; position: absolute; left: -4px; border: 5px solid transparent; }
+  .down .arrow::after { bottom: -6px; border-top-color: var(--line); }
+  .up .arrow::after { top: -6px; border-bottom-color: var(--line); }
+  .down.active .arrow { background: var(--blue); } .down.active .arrow::after { border-top-color: var(--blue); }
+  .up.active .arrow { background: var(--ok); } .up.active .arrow::after { border-bottom-color: var(--ok); }
+  .down.active { color: var(--blue); font-weight: 600; } .up.active { color: var(--ok); font-weight: 600; }
+  .proto { font-weight: 700; }
+
+  .returns { margin-top: 16px; border-radius: 10px; padding: 12px 14px; background: #F2F8F4; border: 1px solid #CFE6D8; font-size: 13px; }
+  .returns .y { color: var(--ok); font-weight: 600; }
+  .returns .n { color: var(--ink-2); margin-top: 4px; }
+  .note { margin-top: 14px; font-size: 12px; color: var(--ink-2); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; line-height: 1.5; }
+  .runinfo { margin-top: 14px; font-size: 12px; color: var(--ink-3); line-height: 1.6; }
+  .runinfo b { color: var(--ink-2); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <section class="main">
+    <header>
+      <h1>논문 근거 에이전트</h1>
+      <span class="pill">개인 프로토타입 · 공개 논문(OpenAlex) 기반</span>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="toggleSide" type="button">구조 그림 숨기기</button>
+    </header>
+
+    <div class="chat" id="chat"><div class="chat-inner" id="chatInner">
+      <div class="row agent">
+        <div class="avatar">논</div>
+        <div class="bubble welcome">
+          <div class="agent-name">논문 에이전트</div>
+          <p>리서치 질문을 보내면 논문을 찾아 읽고, 근거 문장과 [번호] 인용, 출처만 돌려드려요.</p>
+          <p style="color:var(--ink-3);font-size:13px">답이 오기까지 보통 수십 초 걸려요. 논문 원문은 이 대화로 나오지 않아요.</p>
+          <div class="chips">
+            <button class="chip" type="button">소상공인 AI 도입 장벽 근거 찾아줘</button>
+            <button class="chip" type="button">소상공인 디지털 전환 근거 찾아줘</button>
+          </div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="composer">
+      <form id="form">
+        <textarea id="q" rows="1" maxlength="300" placeholder="리서치 질문을 입력하세요">소상공인 AI 도입 장벽 근거 찾아줘</textarea>
+        <button class="send" id="send" type="submit">보내기</button>
+      </form>
+      <div class="hint">Enter로 보내기 · Shift+Enter로 줄바꿈</div>
+    </div>
+  </section>
+
+  <aside class="side" id="side">
+    <h2>요청이 지나가는 길</h2>
+    <p class="sub">질문 하나가 실제로 이 순서대로 오가요.</p>
+    <div class="flow">
+      <div class="box" id="b1">
+        <div class="k">1 · 사용자 쪽 AI</div>
+        <div class="v">사용자의 Claude</div>
+        <div class="d">이 화면이 Claude 앱 자리에서 MCP로 연결해요</div>
+      </div>
+      <div class="link-v">
+        <div class="down" id="a1"><div class="arrow"></div><span><span class="proto">MCP</span> 질문</span></div>
+        <div class="up" id="r1"><span>답 · 출처</span><div class="arrow"></div></div>
+      </div>
+      <div class="box" id="b2">
+        <div class="k">2 · 논문 에이전트 (A2A)</div>
+        <div class="v">논문 리서치 에이전트</div>
+        <div class="d">안에 있는 Claude가 검색어 만들기 → 검색 → 관련 논문 고르기 → 근거 답 쓰기</div>
+      </div>
+      <div class="link-v">
+        <div class="down" id="a2"><div class="arrow"></div><span>검색어</span></div>
+        <div class="up" id="r2"><span>서지정보</span><div class="arrow"></div></div>
+      </div>
+      <div class="box" id="b3">
+        <div class="k">3 · 논문 저장소</div>
+        <div class="v" id="storeName">OpenAlex</div>
+        <div class="d">지금은 공개 논문 DB, 다른 논문 DB로 교체 가능</div>
+      </div>
+    </div>
+    <div class="returns">
+      <div class="y">돌아오는 것: 답, [번호] 인용, 출처(서지정보 · 링크)</div>
+      <div class="n">돌아오지 않는 것: 논문 원문, 초록 원문</div>
+    </div>
+    <div class="note">공개 논문(OpenAlex)으로 만든 개인 프로토타입이에요. 국내 논문 DB를 붙이면 한국어 근거가 더 충분해져요.</div>
+    <div class="runinfo" id="runinfo"></div>
+  </aside>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const chatInner = $("#chatInner"), chat = $("#chat"), q = $("#q"), send = $("#send");
+let busy = false, cardSeq = 0, stepTimers = [];
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = (u) => /^https?:\/\//i.test(u || "") ? u : "";
+
+function scrollDown() { chat.scrollTo({ top: chat.scrollHeight, behavior: "smooth" }); }
+
+function autosize() { q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 140) + "px"; }
+q.addEventListener("input", autosize);
+q.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#form").requestSubmit(); }
+});
+document.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => { q.value = c.textContent; autosize(); $("#form").requestSubmit(); }));
+
+$("#toggleSide").addEventListener("click", () => {
+  const app = $("#app"); app.classList.toggle("side-closed");
+  $("#toggleSide").textContent = app.classList.contains("side-closed") ? "구조 그림 보기" : "구조 그림 숨기기";
+});
+
+/* 구조 그림 강조: 보낼 때 1→MCP→2→3 순서, 답이 오면 3→2→1로 돌아옴 */
+const ids = ["b1", "a1", "b2", "a2", "b3", "r2", "r1"];
+function clearSteps() { stepTimers.forEach(clearTimeout); stepTimers = []; ids.forEach((i) => $("#" + i).classList.remove("active")); }
+function on(list) { ids.forEach((i) => $("#" + i).classList.toggle("active", list.includes(i))); }
+function playOutbound() {
+  clearSteps();
+  on(["b1"]);
+  stepTimers.push(setTimeout(() => on(["b1", "a1", "b2"]), 700));
+  stepTimers.push(setTimeout(() => on(["b2", "a2", "b3"]), 2200));
+  stepTimers.push(setTimeout(() => on(["b2", "b3"]), 4200));
+}
+function playReturn(ok) {
+  clearSteps();
+  if (!ok) return;
+  on(["b3", "r2", "b2"]);
+  stepTimers.push(setTimeout(() => on(["b2", "r1", "b1"]), 600));
+  stepTimers.push(setTimeout(() => on([]), 2600));
+}
+
+function addRow(role, html) {
+  const row = document.createElement("div");
+  row.className = "row " + role;
+  row.innerHTML = role === "agent" ? `<div class="avatar">논</div><div class="bubble">${html}</div>` : `<div class="bubble">${html}</div>`;
+  chatInner.appendChild(row); scrollDown();
+  return row;
+}
+
+function renderAnswer(text, cardKey) {
+  let h = esc(text);
+  h = h.replace(/\*\*(.+?)\*\*/gs, "<strong>$1</strong>").replace(/\*\*/g, "");
+  h = h.replace(/\[(\d{1,2})\]/g, (_, n) => `<button type="button" class="cite" data-target="${cardKey}-${n}">${n}</button>`);
+  return h;
+}
+
+function sourceCard(s, cardKey) {
+  const n = Math.round(Number(s.n) || 0);
+  const authors = (s.authors || []).slice(0, 4).join(", ") + ((s.authors || []).length > 4 ? " 외" : "");
+  const meta = [authors || "저자 정보 없음", s.year, s.publication].filter(Boolean).map(esc).join(" · ");
+  const url = safeUrl(s.url);
+  const doi = url.includes("doi.org/") ? "DOI " + url.split("doi.org/")[1] : url;
+  return `<div class="src" id="${cardKey}-${n}">
+    <div class="n">${n}</div>
+    <div>
+      <div class="t">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(s.title)}</a>` : esc(s.title)}${s.is_mock ? '<span class="tag">가짜 데이터</span>' : ""}</div>
+      <div class="m">${meta}</div>
+      ${s.why ? `<div class="why">고른 이유: ${esc(s.why)}</div>` : ""}
+      ${url ? `<div class="link"><a href="${esc(url)}" target="_blank" rel="noopener">${esc(doi)}</a></div>` : ""}
+    </div></div>`;
+}
+
+function modeBadges(d, cfg) {
+  const out = [];
+  const mode = (d && d.mode) || {};
+  const src = mode.source || cfg.source || "openalex";
+  const data = mode.source_data || (cfg.source_replay ? "replay" : "live");
+  const label = { openalex: "OpenAlex", kci: "KCI", mock: "가짜 데이터" }[src] || src;
+  if (data === "live") out.push(`<span class="badge">논문 저장소: ${esc(label)} 실시간 검색</span>`);
+  else if (data === "replay") out.push(`<span class="badge warn">논문 저장소: ${esc(label)} 녹화된 검색 결과 재생</span>`);
+  else out.push(`<span class="badge warn">논문 저장소: 가짜 데이터</span>`);
+  const llm = mode.llm || cfg.llm;
+  out.push(llm === "claude" ? `<span class="badge">답 생성: Claude</span>` : `<span class="badge warn">답 생성: Claude 키 없음, 규칙 기반 예시</span>`);
+  return `<div class="badges">${out.join("")}</div>`;
+}
+
+function traceBlock(p) {
+  const d = p.data || {}, t = p.trace || {};
+  const qs = d.queries || [];
+  return `<details class="trace"><summary>이 답이 온 길 보기 · ${esc(t.total_seconds ?? "")}초</summary><ol>
+    <li>MCP: ${esc(t.mcp_server)}에 연결, 도구 목록 ${esc((t.mcp_tools || []).join(", "))} 확인 후 ${esc(t.mcp_tool_called)} 호출</li>
+    <li>A2A: ${esc(t.agent_name || "논문 에이전트")}(${esc(t.agent_url)})에 ${esc(p.protocol || "A2A")}로 일을 맡김 · 에이전트 처리 ${esc(p.agent_seconds ?? "")}초</li>
+    <li>에이전트 안: 검색어 ${qs.length}개(${esc(qs.join(", "))}) → 관련 후보 ${Math.round(Number(d.searched_count) || 0)}편 → 인용 ${esc((d.sources || []).length)}편</li>
+    <li>돌아온 것: 답, [번호] 인용, 출처 서지정보 (원문 없음)</li>
+  </ol></details>`;
+}
+
+async function askAgent(question) {
+  busy = true; send.disabled = true;
+  addRow("user", esc(question));
+  const started = Date.now();
+  const loading = addRow("agent", `<div class="agent-name">논문 에이전트</div>
+    <div class="loading"><span class="dots"><span></span><span></span><span></span></span>
+    <span class="msg">논문 에이전트에 일을 맡기는 중</span><span class="elapsed">0초</span></div>`);
+  const msgs = [[0, "MCP로 논문 에이전트에 연결하는 중"], [2200, "에이전트가 검색어를 만들고 논문을 찾는 중"], [9000, "관련 논문을 고르고 근거 답을 쓰는 중"]];
+  const msgEl = loading.querySelector(".msg"), elEl = loading.querySelector(".elapsed");
+  const tick = setInterval(() => {
+    const ms = Date.now() - started;
+    elEl.textContent = Math.floor(ms / 1000) + "초";
+    let m = msgs[0][1]; for (const [at, text] of msgs) if (ms >= at) m = text;
+    msgEl.textContent = m;
+  }, 250);
+  playOutbound();
+
+  let p;
+  try {
+    const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question }) });
+    p = await r.json();
+  } catch (e) {
+    p = { ok: false, error: "웹 서버와 연결이 끊겼어요. 터미널에서 web_demo.py가 켜져 있는지 확인해 주세요." };
+  }
+  clearInterval(tick);
+  const bubble = loading.querySelector(".bubble");
+  const cardKey = "c" + (++cardSeq);
+
+  if (!p.ok) {
+    playReturn(false);
+    bubble.innerHTML = `<div class="agent-name">논문 에이전트</div><div class="error">${esc(p.error || "알 수 없는 오류")}</div>`;
+  } else if (p.data && p.data.answer !== undefined) {
+    playReturn(true);
+    const d = p.data;
+    const sources = (d.sources || []).map((s) => sourceCard(s, cardKey)).join("");
+    bubble.innerHTML = `<div class="agent-name">논문 에이전트</div>
+      <div class="answer">${renderAnswer(d.answer, cardKey)}</div>
+      ${sources ? `<div class="sources-title">출처 ${(d.sources || []).length}편</div><div class="sources">${sources}</div>` : ""}
+      ${modeBadges(d, p.config || {})}
+      ${traceBlock(p)}
+      ${d.scope_note ? `<div class="scope">${esc(d.scope_note)}</div>` : ""}`;
+  } else {
+    playReturn(true);
+    bubble.innerHTML = `<div class="agent-name">논문 에이전트</div><div class="answer">${renderAnswer(p.text || "", cardKey)}</div>${traceBlock(p)}`;
+  }
+  bubble.querySelectorAll(".cite").forEach((b) => b.addEventListener("click", () => {
+    const el = document.getElementById(b.dataset.target);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1400);
+  }));
+  scrollDown();
+  busy = false; send.disabled = false; q.focus();
+}
+
+$("#form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const text = q.value.trim();
+  if (!text || busy) return;
+  q.value = ""; autosize();
+  askAgent(text);
+});
+
+fetch("/api/info").then((r) => r.json()).then((i) => {
+  const c = i.config || {};
+  const label = { openalex: "OpenAlex", kci: "KCI", mock: "가짜 데이터" }[c.source] || c.source;
+  $("#storeName").textContent = label + (c.source_replay ? " (녹화본)" : "");
+  $("#runinfo").innerHTML = `<b>지금 연결</b><br>에이전트: ${esc(i.agent_name)}<br>주소: ${esc(i.agent_url)}<br>
+    답 생성: ${c.llm === "claude" ? "Claude API" : "규칙 기반 예시 (Claude 키 없음)"}`;
+}).catch(() => {});
+autosize();
+</script>
+</body>
+</html>

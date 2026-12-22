@@ -1,0 +1,322 @@
+{
+ "_note": "2026-12-21 OpenAlex API(api.openalex.org/works, filter=language:ko) 실제 응답에서 서지정보만 옮겨 적은 녹화본. 작업 환경에서 직접 연결이 막혀 웹 조회로 받음. 초록은 옮기지 않음(abstract_inverted_index=null).",
+ "recorded": [
+  {
+   "query": "소상공인 인공지능",
+   "meta": {
+    "count": 40
+   },
+   "response": {
+    "results": [
+     {
+      "id": "https://openalex.org/W7247666434",
+      "doi": "https://doi.org/10.18852/bdak.2026.24.3.49",
+      "title": "생성형AI 기반 콘텐츠 개발과 소상공인 브랜드경험(BX)에 관한 이론적 고찰",
+      "publication_year": 2026,
+      "language": "ko",
+      "authorships": [
+       {
+        "author": {
+         "display_name": "Ji Hyun Yoon"
+        }
+       }
+      ],
+      "primary_location": {
+       "source": {
+        "display_name": "A Journal of Brand Design Association of Korea"
+       },
+       "landing_page_url": "https://doi.org/10.18852/bdak.2026.24.3.49"
+      },
+      "abstract_inverted_index": null
+     },
+     {
+      "id": "https://openalex.org/W4200341992",
+      "doi": "https://doi.org/10.16937/kcti.rep.2021.e8",
+      "title": "비대면 관광서비스의 활용현황과 대응방향",
+      "publication_year": 2021,
+      "language": "ko",
+      "authorships": [],
+      "primary_location": {
+       "source": null,
+       "landing_page_url": "https://doi.org/10.16937/kcti.rep.2021.e8"
+      },
+      "abstract_inverted_index": null
+     },
+     {
+      "id": "https://openalex.org/W2894580237",
+      "doi": "https://doi.org/10.13067/jkiecs.2018.13.3.561",
+      "title": "Designing and Implementing AI Chat-bot System for Small-business Owner.",
+      "publication_year": 2018,
+      "language": "ko",
+      "authorships": [
+       {
+        "author": {
+         "display_name": "이대근"
+        }
+       },
+       {
+        "author": {
+         "display_name": "나승유"
+        }
+       }
+      ],
+      "primary_location": {
+       "source": {
+        "display_name": "The Journal of the Korea institute of electronic communication sciences"
+       },
+       "landing_page_url": "https://doi.org/10.13067/jkiecs.2018.13.3.561"
+      },
+      "abstract_inverted_index": null
+     },
+     {
+      "id": "https://openalex.org/W3108667657",
+      "doi": "https://doi.org/10.15207/jkcs.2020.11.11.321",
+      "title": "A Study on the Applicability of Social Security Platform to Smart City",
+      "publication_year": 2020,
+      "language": "ko",
+      "authorships": [
+       {
+        "author": {
+         "display_name": "Bong-Seok Jang"
+        }
+       }
+      ],
+      "primary_location": {
+       "source": {
+        "display_name": "한국융합학회논문지"
+       },
+       "landing_page_url": "https://doi.org/10.15207/jkcs.2020.11.11.321"
+      },
+      "abstract_inverted_index": null
+     },
+     {
+      "id": "https://openalex.org/W4320062685",
+      "doi": "https://doi.org/10.16937/kcti.rep.2022.e13",
+      "title": "관광산업 업종별 디지털 전환 지원체계 구축 방안 - 여행업과 관광호텔업을 중심으로 -",
+      "publication_year": 2022,
+      "language": "ko",
+      "authorships": [],
+      "primary_location": {
+       "source": null,
+       "landing_page_url": "http://dx.doi.org/10.16937/kcti.rep.2022.e13"
+      },
+      "abstract_inverted_index": null
+     },
+     {
+      "id": "https://openalex.org/W4226305071",
+      "doi": "https://doi.org/10.16937/kcti.rep.2021.e45",
+      "title": "관광산업의 디지털 전환 수준 진단과 정책대응 방향",
+      "publication_year": 2021,
+      "language": "ko",
+      "authorships": [],
+      "primary_location": {
+       "source": null,
+       "landing_page_url": "https://doi.org/10.16937/kcti.rep.2021.e45"
+      },
+      "abstract_inverted_index": null
+     },
+     {
+      "id": "https://openalex.org/W2724555726",
+      "doi": "https://doi.org/10.9723/jksiis.2017.22.2.091",
+      "title": "An Influence of Small Business Market Orientation and Learning Orientation impact on Corporate Performance-Focusing on mediating effect of Organization Commitment",
+      "publication_year": 2017,
+      "language": "ko",
+      "authorships": [
+       {
+        "author": {
+         "display_name": "Min-Jin Yoon"
+        }
+       },
+       {
+        "author": {
+         "display_name": "In-Oh Jeon"
+        }
+       }
+      ],
+      "primary_location": {
+       "source": {
+        "display_name": "Journal of the Korea Industrial Information Systems Research"
+       },
+       "landing_page_url": "https://doi.org/10.9723/jksiis.2017.22.2.091"
+      },
+      "abstract_inverted_index": null
+     },
+     {
+      "id": "https://openalex.org/W4225487029",
+      "doi": "https://doi.org/10.16937/kcti.rep.2021.e39",
+      "title": "한류 데이터 바우처 사업 운영 방안",
+      "publication_year": 2021,
+      "language": "ko",
+      "authorships": [],
+      "primary_location": {
+       "source": null,
+       "landing_page_url": "https://doi.org/10.16937/kcti.rep.2021.e39"
+      },
+      "abstract_inverted_index": null
+     }
+    ]
+   }
+  },
+  {
+   "query": "인공지능 도입 중소기업",
+   "meta": {
+    "count": 100
+   },
+   "response": {
+    "results": [
+     {
+      "id": "https://openalex.org/W7247674082",
+      "doi": "https://doi.org/10.21186/ipr.2026.11.4.187",
+      "title": "디지털 전환에서 AI 전환으로: 중소기업 AX 확산을 위한 정책지원 체계 연구",
+      "publication_year": 2026,
+      "language": "ko",
+      "authorships": [
+       {
+        "author": {
+         "display_name": "Ji-sang Lee"
+        }
+       },
+       {
+        "author": {
+         "display_name": "Hyun-Sik Hahm"
+        }
+       }
+      ],
+      "primary_location": {
+       "source": {
+        "display_name": "Industry Promotion Research"
+       },
+       "landing_page_url": "https://doi.org/10.21186/ipr.2026.11.4.187"
+      },
+      "abstract_inverted_index": null
+     },
+     {
+      "id": "https://openalex.org/W3090104058",
+      "doi": null,
+      "title": "인공지능 기술의 행정분야 활용에 관한 탐색적 연구",
+      "publication_year": 2019,
+      "language": "ko",
+      "authorships": [
+       {
+        "author": {
+         "display_name": "이재호"
+        }
+       },
+       {
+        "author": {
+         "display_name": "정소윤"
+        }
+       },
+       {
+        "author": {
+         "display_name": "강정석"
+        }
+       }
+      ],
+      "primary_location": {
+       "source": {
+        "display_name": "기본연구과제"
+       },
+       "landing_page_url": "https://openalex.org/W3090104058"
+      },
+      "abstract_inverted_index": null
+     },
+     {
+      "id": "https://openalex.org/W7247546801",
+      "doi": "https://doi.org/10.18807/jsrs.2025.15.4.167",
+      "title": "AI 준비도 핵심 요인 도출을 위한 메타연구: 체계적 문헌고찰과 텍스트 분석의 통합적 접근",
+      "publication_year": 2025,
+      "language": "ko",
+      "authorships": [
+       {
+        "author": {
+         "display_name": "Wung Cheol Jin"
+        }
+       },
+       {
+        "author": {
+         "display_name": "Seung Ik Baek"
+        }
+       }
+      ],
+      "primary_location": {
+       "source": {
+        "display_name": "Journal of Service Research and Studies"
+       },
+       "landing_page_url": "https://doi.org/10.18807/jsrs.2025.15.4.167"
+      },
+      "abstract_inverted_index": null
+     },
+     {
+      "id": "https://openalex.org/W7247706513",
+      "doi": "https://doi.org/10.16972/apjbve.21.4.202608.207",
+      "title": "중소기업의 보유자원이 기업성과에 미치는 영향: 동적역량의 매개효과와 환경 역동성의 조절효과를 중심으로",
+      "publication_year": 2026,
+      "language": "ko",
+      "authorships": [
+       {
+        "author": {
+         "display_name": "Seoyeon Kim"
+        }
+       }
+      ],
+      "primary_location": {
+       "source": {
+        "display_name": "Asia-Pacific Journal of Business Venturing and Entrepreneurship"
+       },
+       "landing_page_url": "https://doi.org/10.16972/apjbve.21.4.202608.207"
+      },
+      "abstract_inverted_index": null
+     },
+     {
+      "id": "https://openalex.org/W7169927426",
+      "doi": null,
+      "title": "Workload estimation and reasonable production planning for ETO product",
+      "publication_year": 2020,
+      "language": "ko",
+      "authorships": [
+       {
+        "author": {
+         "display_name": "허숭"
+        }
+       }
+      ],
+      "primary_location": {
+       "source": {
+        "display_name": "Seoul National University Open Repository (Seoul National University)"
+       },
+       "landing_page_url": "https://openalex.org/W7169927426"
+      },
+      "abstract_inverted_index": null
+     },
+     {
+      "id": "https://openalex.org/W3174897522",
+      "doi": "https://doi.org/10.22156/cs4smb.2021.11.04.083",
+      "title": "4차 산업혁명 대응과 스마트 기업으로의 변화를 위한 제조 및 서비스 기업의 기술적용 우선순위에 대한 연구",
+      "publication_year": 2021,
+      "language": "ko",
+      "authorships": [
+       {
+        "author": {
+         "display_name": "박창원"
+        }
+       },
+       {
+        "author": {
+         "display_name": "서영복"
+        }
+       }
+      ],
+      "primary_location": {
+       "source": {
+        "display_name": "융합정보논문지(구 중소기업융합학회논문지)"
+       },
+       "landing_page_url": "https://doi.org/10.22156/cs4smb.2021.11.04.083"
+      },
+      "abstract_inverted_index": null
+     }
+    ]
+   }
+  }
+ ]
+}
